@@ -1,0 +1,19 @@
+# Netlify build settings for the static export.
+# `next build` (with `output: "export"` in next.config.ts) writes the site to `out/`.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  # Matches the Node major used locally. Netlify installs it through nvm.
+  NODE_VERSION = "26"
+  # Build-tool telemetry off. The site itself ships no analytics or tracking.
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# The old site linked the resume at this path. Netlify requires special
+# characters in redirect paths to be URL-encoded, so the spaces are %20.
+[[redirects]]
+  from = "/images/Shibin%20C%20Reji.pdf"
+  to = "/resume.pdf"
+  status = 301
