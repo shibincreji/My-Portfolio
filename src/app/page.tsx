@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { HeroPoster } from "@/components/hero-poster";
+import { HeroPoster } from "@/components/hero/hero-poster";
+import { HeroVisual } from "@/components/hero/hero-visual";
 import { ArrowUpRightIcon } from "@/components/icons";
 import { PageTransition } from "@/components/page-transition";
 import { Reveal } from "@/components/reveal";
@@ -53,7 +54,9 @@ const CONTACT = [
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title">
+    // `isolate` and `overflow-x-clip` contain the 3D canvas, which is a little
+    // larger than its slot and sits behind the text.
+    <section aria-labelledby="hero-title" className="isolate overflow-x-clip">
       <div
         className={`${container} grid items-center gap-10 py-16 sm:py-24 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8 lg:py-16`}
       >
@@ -79,9 +82,12 @@ function Hero() {
             </a>
           </div>
         </div>
-        {/* Phase C mounts the 3D scene in this slot on capable devices. */}
-        <div className="mx-auto w-full max-w-md lg:max-w-none">
-          <HeroPoster className="h-auto w-full" />
+        {/* The poster is always rendered. On capable devices the 3D scene
+            loads after the page is interactive and fades in over it. */}
+        <div className="-z-10 mx-auto w-full max-w-md lg:max-w-none">
+          <HeroVisual>
+            <HeroPoster className="h-auto w-full" />
+          </HeroVisual>
         </div>
       </div>
     </section>

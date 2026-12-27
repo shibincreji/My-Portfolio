@@ -45,6 +45,7 @@ Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
 - `src/content/work/index.ts`: case study metadata. `src/content/work/*.mdx`: case study bodies. `src/content/work/content.ts`: maps slugs to MDX files.
 - `src/app/`: routes. `page.tsx` (home), `work/[slug]/page.tsx` (case studies), `not-found.tsx`, `sitemap.ts`, `robots.ts`, `og.png/route.tsx` (share image), `apple-touch-icon.png/route.tsx`.
 - `src/components/`: UI. `src/mdx-components.tsx`: styles for MDX output, plus `<Todo>` and `<Placeholder>`.
+- `src/components/hero/`: the hero graphic. `network.ts` (presets, the `HERO_PRESET` constant, seeded layout, shared maths), `hero-poster.tsx` (static SVG), `hero-visual.tsx` (decides poster or 3D, loads the 3D code), `hero-scene.tsx` (React Three Fiber scene), `simulation.ts` (per-frame maths, no three.js).
 - `src/app/globals.css`: theme tokens (both palettes), reduced-motion rules, page transition CSS.
 - `public/`: `resume.pdf` (placeholder), `icon.svg`.
 
@@ -80,10 +81,28 @@ Phase B (2026-12-27):
 - TypeScript 6 no longer loads `@types/*` packages automatically, so `tsconfig.json` lists `"types": ["node", "mdx"]`.
 - `data-scroll-behavior="smooth"` on `<html>` lets Next.js reset scroll instantly on navigation while anchor links still scroll smoothly.
 - The WhatsApp MCP project lives at `/Users/shibincreji/personal/github/whatsapp-mcp` (not `personal/whatsapp-mcp`). Only its `README.md` and `CLAUDE.md` were read. Its CLAUDE.md contains private message and chat counts: never put those on the site.
-- The hero graphic (`HeroPoster`) is a static seeded SVG node network. In Phase C it becomes the fallback for the 3D scene.
+- The hero graphic (`HeroPoster`) is a static seeded SVG node network. Since Phase C it is the fallback for the 3D scene.
+
+Phase C (2026-12-27):
+
+- Versions: `three` 0.188, `@react-three/fiber` 9.8. `transpilePackages: ["three"]` is in `next.config.ts` because the R3F install guide asks for it.
+- Switching presets: change `HERO_PRESET` in `src/components/hero/network.ts` (`"calm"` or `"bold"`), or add `?hero=bold` / `?hero=calm` to the address for one visit. All tuning numbers for both presets are in the `presets` object in the same file.
+- `calm`: 38 nodes, almost flat, slow drift, light cursor push and parallax. `bold`: 110 nodes, deep, depth fading, stronger push, nodes near the cursor light up and link to it, camera moves in as the page scrolls. Neither uses post-processing: it would add a library for little gain.
+- The poster is frame 0 of the calm scene. `hero-poster.tsx` and the scene build the same seeded network from `network.ts` and use the same camera, and drift starts at zero, so the 3D scene fades in over the poster without a jump. Keep that property when changing either.
+- The 3D code is one lazy chunk (about 185 kB gzip) that `hero-visual.tsx` imports after the `load` event and an idle callback. It is never referenced by the HTML. First-load JavaScript grew by about 2 kB (the gate).
+- The gate runs 3D only when all hold: at least 768px wide, main pointer is a mouse or trackpad, no reduced motion, no data saver, and WebGL 2 on real graphics hardware (`failIfMajorPerformanceCaveat`). Otherwise the poster stays and the 3D chunk is not downloaded. The gate re-checks when the window is resized or the settings change.
+- If WebGL fails, the context is lost or the scene throws, the poster comes back for the rest of the visit.
+- R3F is used through `createRoot` with `extend()` for only the classes the scene needs, not `<Canvas>`. `<Canvas>` registers the whole three.js namespace, which defeats tree-shaking. The cost is that `hero-scene.tsx` does its own resize handling.
+- Rendering stops (`frameloop` set to `never`) when the hero is off screen or the tab is hidden. Pixel ratio is capped per preset (`maxDpr`: 1.5 calm, 2 bold). The renderer asks for the low-power GPU.
+- The camera only slides, it never turns. `simulation.ts` relies on that to work out where the cursor is in the scene.
+- Colours come from the CSS tokens (`--muted`, `--accent`, `--line-strong`) and follow the theme toggle. The shaders write those sRGB values straight out, so the scene matches the SVG poster.
+- The canvas is 15% larger than its slot on every side (`BLEED`) and sits behind the text; the hero section clips it horizontally.
+- Known console warning: "THREE.Clock: This module has been deprecated". It comes from R3F 9.8 calling a three.js API that 0.188 deprecated. Harmless; goes away when R3F updates.
+- Testing note: in the Claude desktop Browser pane, a hidden pane runs as a background page. Page transitions then stall for 4 seconds whenever a WebGL canvas is animating. It does not happen when the pane is visible. Do not "fix" this in the site.
 
 Open, waiting for Shibin:
 
+- Which hero preset to ship: `calm` (current default) or `bold`.
 - Confirm headline 1, or pick another.
 - Keep the Brave Rewards verification file or not.
 - Whether to include the optional Profit and Pricing Simulator case study (left out for now).

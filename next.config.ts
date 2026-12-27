@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // Static HTML export: `next build` writes the whole site to `out/`,
   // which Netlify publishes as plain files. No server, no functions.
   output: "export",
+  // Asked for by the React Three Fiber install guide for Next.js.
+  transpilePackages: ["three"],
   turbopack: {
     rules: {
       "*.css": {
