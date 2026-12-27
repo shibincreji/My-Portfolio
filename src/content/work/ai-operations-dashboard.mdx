@@ -1,0 +1,49 @@
+import { FlowDiagram } from "@/components/flow-diagram";
+
+{/*
+  Described generically on purpose. No company data, client names, ticket
+  contents or internal URLs belong on this page.
+*/}
+
+## Problem
+
+Whether a release is ready depends on information kept in separate tools: work items in Jira, code in GitHub and support tickets in Zendesk. The dashboard brings them into one view.
+
+<Todo>Say who used the dashboard and what decision it supported.</Todo>
+
+## Approach
+
+I built a Node.js and Express app that brings Jira, GitHub and Zendesk together, through their APIs and through MCP, and shows release readiness in one place.
+
+<Todo>Describe what the AI part does (for example summaries or risk flags) and which model it uses.</Todo>
+
+## Architecture
+
+<FlowDiagram
+  description="Jira, GitHub and Zendesk feed a Node.js and Express app through APIs and MCP. The app produces one release readiness view."
+  caption="A generic view of the data flow. No company systems or data are shown."
+  stages={[
+    { nodes: [{ label: ["Jira"] }, { label: ["GitHub"] }, { label: ["Zendesk"] }], edge: ["APIs and", "MCP"] },
+    { nodes: [{ label: ["Node.js and", "Express app"], accent: true }] },
+    { nodes: [{ label: ["Release", "readiness view"] }] },
+  ]}
+/>
+
+## Stack
+
+- Node.js and Express
+- Jira, GitHub and Zendesk APIs
+- MCP
+
+<Todo>Add the frontend stack and the AI model or API used.</Todo>
+
+## Outcome and what I learned
+
+<Todo>Add the outcome in your own words. No metrics unless you can share real ones.</Todo>
+
+<Todo>Add two or three things you learned building it.</Todo>
+
+<Placeholder
+  title="Release readiness view"
+  note="Screenshot to be supplied by Shibin, with all company data removed or replaced with sample data."
+/>

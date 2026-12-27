@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   // Static HTML export: `next build` writes the whole site to `out/`,
@@ -14,4 +15,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Case studies are MDX files in src/content/work, imported as components.
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

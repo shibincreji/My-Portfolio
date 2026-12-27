@@ -1,0 +1,41 @@
+import { FlowDiagram } from "@/components/flow-diagram";
+
+## Problem
+
+Smart Bandage is an IoT health-monitoring system. It reads vital signs in real time, uses RFID for authentication and stores its data in the cloud.
+
+<Todo>Describe the problem it set out to solve, and for whom.</Todo>
+
+## Approach
+
+I led a cross-functional team through the three parts of the build: the hardware, the sensors and the mobile app.
+
+<Todo>Add the team size, your own technical contributions, and the main design decisions.</Todo>
+
+## Architecture
+
+<FlowDiagram
+  description="Vital-sign sensors and an RFID reader connect to the device hardware. The device sends data to the cloud, and a mobile app reads it from there."
+  caption="Draft diagram built from the project summary. Shibin to confirm the data flow."
+  stages={[
+    { nodes: [{ label: ["Vital-sign", "sensors"] }, { label: ["RFID", "reader"] }] },
+    { nodes: [{ label: ["Device", "hardware"], accent: true }] },
+    { nodes: [{ label: ["Cloud data"] }] },
+    { nodes: [{ label: ["Mobile app"] }] },
+  ]}
+/>
+
+## Stack
+
+<Todo>List the microcontroller, the sensors, the cloud service and the mobile app stack.</Todo>
+
+## Outcome and what I learned
+
+<Todo>Add the outcome in your own words. No metrics unless you can share real ones.</Todo>
+
+<Todo>Add two or three things you learned leading the team.</Todo>
+
+<Placeholder
+  title="Smart Bandage prototype"
+  note="Photo of the prototype or the mobile app, to be supplied by Shibin."
+/>

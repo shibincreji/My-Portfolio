@@ -1,0 +1,43 @@
+// Case study metadata. The body of each case study is the MDX file with the
+// same name as its slug; src/content/work/content.ts maps slugs to those
+// files. Keeping metadata separate means the home page can list the case
+// studies without loading their content.
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  kind: string;
+  summary: string;
+  stack: string[];
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "whatsapp-mcp",
+    title: "WhatsApp MCP server",
+    kind: "Personal project",
+    summary:
+      "A local, read-only MCP server that lets Claude read my WhatsApp Desktop chats, built around privacy guardrails.",
+    stack: ["TypeScript", "Node.js", "MCP SDK", "SQLite"],
+  },
+  {
+    slug: "ai-operations-dashboard",
+    title: "AI Project Operations Dashboard",
+    kind: "Work project",
+    summary:
+      "A Node.js and Express app that brings Jira, GitHub and Zendesk together through APIs and MCP to show release readiness.",
+    stack: ["Node.js", "Express", "REST APIs", "MCP"],
+  },
+  {
+    slug: "smart-bandage",
+    title: "Smart Bandage",
+    kind: "Team project, team lead",
+    summary:
+      "An IoT health-monitoring system with real-time vital signs, RFID authentication and cloud data. I led the cross-functional team that built it.",
+    stack: ["IoT hardware", "Sensors", "RFID", "Cloud", "Mobile app"],
+  },
+];
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((study) => study.slug === slug);
+}
