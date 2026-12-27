@@ -4,7 +4,8 @@ import { FlowDiagram } from "@/components/flow-diagram";
   An internal work tool, described generically on purpose. Shibin cannot share
   screenshots or any further detail, so this page has no TODOs or placeholders
   and stops at the architecture. Do not add them back. No company data, client
-  names, ticket contents or internal URLs belong on this page.
+  names, ticket contents or internal URLs belong on this page. The line on what
+  the AI does is taken from Shibin's resume.
 */}
 
 ## Problem
@@ -13,9 +14,9 @@ Whether a release is ready depends on information kept in separate tools: work i
 
 ## Approach
 
-I built a Node.js and Express app that connects to all three and shows release readiness in one place.
+I built a Node.js and Express app that connects to all three. It uses AI to surface release readiness and engineering insights in one place.
 
-It reaches them in two ways: through their APIs, and through the Model Context Protocol (MCP), the open standard for connecting AI models to tools and data.
+It reaches the three tools in two ways: through their APIs, and through the Model Context Protocol (MCP), the open standard for connecting AI models to tools and data.
 
 ## Architecture
 

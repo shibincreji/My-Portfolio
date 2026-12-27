@@ -111,6 +111,7 @@ Phase D (2026-12-27):
 - Removed the `start` script: `next start` cannot serve a static export. Use any static file server on `out/`.
 - About positioning (Shibin's request): the second half of About leans toward AI engineering, agentic systems and forward-deployed engineering, and names no specific project. Shibin asked for the first draft to be softened, so "forward-deployed" appears once, as the direction Shibin wants to go in. Do not use it to label past work or as a job title. `about` in `site.ts` is now one string per paragraph.
 - AI dashboard case study: the tool lives on Shibin's work laptop, so no screenshot or further detail can be supplied. The page has no `<Todo>` or `<Placeholder>` and ends with "What I can share" in place of "Outcome and what I learned". Do not add them back, and do not fill the gaps with guesses about what the AI part does or what came of it.
+- Resume: Shibin supplied a PDF on 2026-12-27, but it is not on the site. It contains a phone number, a bank client's name and internal product and module names, all of which the rules above keep out. `public/resume.pdf` stays the placeholder until a public copy without them exists. The one fact taken from it is the dashboard line "uses AI to surface release readiness and engineering insights".
 
 Open, waiting for Shibin:
 
