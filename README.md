@@ -75,7 +75,7 @@ CLAUDE.md               Project rules and the decisions made so far
 - **Home page text**: edit `src/content/site.ts`.
 - **Resume**: edit `resume/resume.html`, then run `node resume/build.mjs`. It prints the page to `public/resume.pdf` using Chrome, Brave or Edge, whichever is installed.
 - **A case study**: edit its file in `src/content/work/`.
-- **A new case study**: add `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, and Outcome and what I learned. Then add it to `content.ts` and add its title, summary and stack to `index.ts`, both in the same folder.
+- **A new case study**: add `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, and Outcome and what I learned. Then add it to `content.ts` and add its title, summary and stack to `index.ts`, both in the same folder. If the code is public, add its `repo` address there too and the page links to it.
 
 Anything still missing is marked on the page with a visible TODO box. To list them all:
 

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+} from "@/components/icons";
 import { PageTransition } from "@/components/page-transition";
 import { ogImage, site } from "@/content/site";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { caseStudyContent } from "@/content/work/content";
-import { container } from "@/lib/ui";
+import { container, textLink } from "@/lib/ui";
 
 // Static export: every case study page is generated at build time and any
 // other slug is a 404.
@@ -80,6 +84,17 @@ export default async function CaseStudyPage({
                 <span className="sr-only">Stack: </span>
                 {study.stack.join(" / ")}
               </p>
+              {study.repo ? (
+                <p className="mt-4">
+                  <a
+                    href={study.repo}
+                    className={`${textLink} inline-flex min-h-11 items-center gap-2 text-sm`}
+                  >
+                    View the code on GitHub
+                    <ArrowUpRightIcon />
+                  </a>
+                </p>
+              ) : null}
             </header>
 
             <div className="mt-14">

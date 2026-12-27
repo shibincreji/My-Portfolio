@@ -9,6 +9,9 @@ export type CaseStudy = {
   kind: string;
   summary: string;
   stack: string[];
+  // Public source repository, shown as a link under the title. Leave out for
+  // work that has no public code.
+  repo?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -19,6 +22,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A local, read-only MCP server that lets Claude read my WhatsApp Desktop chats, built around privacy guardrails.",
     stack: ["TypeScript", "Node.js", "MCP SDK", "SQLite"],
+    repo: "https://github.com/shibincreji/whatsapp-mcp",
   },
   {
     slug: "ai-operations-dashboard",
@@ -35,6 +39,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "An IoT health-monitoring system with real-time vital signs, RFID authentication and cloud data. I led the cross-functional team that built it.",
     stack: ["IoT hardware", "Sensors", "RFID", "Cloud", "Mobile app"],
+    repo: "https://github.com/shibincreji/Smart-Bandage",
   },
 ];
 
