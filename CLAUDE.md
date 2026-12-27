@@ -4,7 +4,7 @@
 
 A minimal, fast portfolio that presents Shibin as a software engineer, with one 3D hero scene.
 Static site: Next.js App Router exported to plain files and published by Netlify.
-Live site: shibincreji.netlify.app. Since 2026-12-27 it serves a published preview build of `v2`; once Shibin merges the pull request it serves `master`.
+Live site: shibincreji.netlify.app. It serves `master`: Shibin merged `v2` on 2026-12-27 (pull request 3), and Netlify publishes every new commit on `master` automatically.
 
 ## Ground rules
 
@@ -71,7 +71,7 @@ Phase A (2026-12-27):
 Phase B (2026-12-27):
 
 - Palette and fonts: Shibin chose option 1, graphite and lime, with Geist and Geist Mono (self-hosted through `next/font`). Tokens are in `globals.css`. Tailwind's default colours are removed, so only the palette exists as utilities (`bg-bg`, `bg-surface`, `text-fg`, `text-muted`, `text-accent`, `border-line`, `border-line-strong`). Every text pair passes AA; `--line-strong` passes 3:1 for control borders.
-- Theme: `data-theme` on `<html>`, dark by default regardless of system setting, saved in `localStorage` and applied by an inline script before first paint (pattern from the Next.js guide on preventing flash before hydration).
+- Theme: `data-theme` on `<html>`, dark by default regardless of system setting, saved in `localStorage` and applied by an inline script before first paint (pattern from the Next.js guide on preventing flash before hydration). The script sits at the top of `<body>`, not in `<head>` as the guide shows: see "Nothing hand-written in `<head>`" under "Live".
 - Headline 1 is in use as a default. Shibin has not confirmed it yet.
 - Page transitions use React's `<ViewTransition>` (stable in React 19.3, works in the App Router with no config) rather than Motion: it costs no JavaScript and never hides content on first load. Each page wraps its content in `PageTransition`; the animation is CSS in `globals.css`.
 - Motion (`motion` package) is used for scroll reveals and the terminal demo. It loads through `LazyMotion` with the slim `m` components, and the feature bundle is fetched in a separate chunk after hydration. Always import `* as m from "motion/react-m"`, never `motion` from `motion/react` (strict mode throws).
@@ -117,9 +117,11 @@ Phase D (2026-12-27):
 
 Live (2026-12-27):
 
-- The site went live before the pull request was merged: in Netlify, the Deploy Preview build of pull request 3 was published as the production deploy. Shibin chose to keep it live. Until the pull request is merged, pushes to `v2` build new previews but do not change the live site; only deploys from `master` are published automatically.
+- The site went live before the pull request was merged: in Netlify, the Deploy Preview build of pull request 3 was published as the production deploy. Shibin chose to keep it live, and merged the pull request later the same day, so the live site is now built from `master`. A change reaches the live site only once it is merged into `master`; a push to `v2` with an open pull request builds a preview.
 - Because the site is public, `<Todo>` and `<Placeholder>` boxes are now local-only (see "Where things are"). A section with nothing to show yet goes inside `<DraftOnly>` so the public page has no empty heading.
 - Smart Bandage: the sensors (MAX30102, LM35, a force sensor), the MFRC522 RFID reader, the ESP8266 Wi-Fi module and ThingSpeak come from the code in the public `Smart-Bandage` repository, which has no README. The diagram stops at the cloud because the code does not show how the mobile app gets its data.
+- Checked on the live address after the merge: every page, the resume, the share image, sitemap and robots answer 200; unknown addresses answer 404; the old resume address redirects to `/resume.pdf`; no TODO boxes, no preview toolbar, no analytics, no noindex header. Lighthouse mobile on the live home page: 100, 100, 96, 100. The 96 (Best Practices) was the problem in the next point.
+- Nothing hand-written in `<head>`: on production deploys only (never on Deploy Previews), Netlify adds an HTML comment about itself, with a line break before it, right after the charset tag in the `<head>` of every page. When a page starts, React checks tags that were placed in `<head>` by hand against the HTML by position, and the line break made that check fail on every page: React error 418 in the console and the whole page rendered a second time. The theme script and the no-JavaScript `<noscript>` rule therefore sit at the top of `<body>`, and `layout.tsx` has no `<head>` element. Tags Next.js adds itself (metadata, fonts, styles, async scripts) are matched by content and are not affected. To test a change here, copy `out/`, add a comment and a line break after `<meta charSet="utf-8"/>` in each page, serve the copy and read the browser console; a Deploy Preview will not show the problem. With the fix and the comment in place: no console errors, Lighthouse 100 in all four, reveals still visible with JavaScript off.
 - Netlify, as read from the dashboard (nothing was changed there): repository linked, production branch `master`, Deploy Previews for pull requests against it, auto publishing on, no injected snippets. The dashboard's Node.js setting is 16.x, which `netlify.toml` overrides with 26 for builds. The Netlify Drawer is on for Deploy Previews; it never appears on the live site.
 - Domain: `shibincreji.me` is set as the primary domain in Netlify but does not resolve, and its certificate expired on 2024-12-07. The site is reachable at `shibincreji.netlify.app`, which is what `site.url` and the resume use.
 
