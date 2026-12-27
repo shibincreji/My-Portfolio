@@ -1,0 +1,64 @@
+import { FlowDiagram } from "@/components/flow-diagram";
+import { TerminalDemo } from "@/components/terminal-demo";
+
+{/*
+  Facts on this page come only from the whatsapp-mcp project's README.md and
+  CLAUDE.md. Never add real chat data, names, counts or message text here.
+*/}
+
+## Problem
+
+WhatsApp Desktop keeps its chats in a local SQLite database on the Mac. I wanted Claude to be able to answer questions about those chats while holding to three guarantees:
+
+- The original database is never touched.
+- Nothing can be sent, edited or deleted.
+- Some chats are never shown at all.
+
+## Approach
+
+The server is local and read-only. It speaks MCP over stdio, makes no network calls of its own, and exposes thirteen tools that only read.
+
+- **Work from a copy.** The server copies the database files to a private temp folder and opens only that copy, read-only. The module that opens databases refuses any path inside the WhatsApp folder.
+- **Keep the copy short-lived.** The copy is deleted after two minutes by default, or when the server exits, and the next question takes a fresh one. If the server is killed, the next start cleans up what was left behind.
+- **Exclude chats by name or ID.** A list in the config file names chats that must never appear. Excluded chats do not show up in any tool.
+- **Cap every answer.** Each tool has a limit, and every limit is capped at 200 messages per call.
+- **Expect the format to change.** Calls, polls, reactions and replies are read from undocumented binary fields. Anything the server cannot read falls back to a plain label instead of failing.
+
+The tools cover recent chats, reading one chat, search, unread messages, starred messages, media, summaries, mentions, calls, shared links and documents, chat statistics, chats awaiting a reply, and opening a downloaded file.
+
+### Try it on sample chats
+
+<TerminalDemo />
+
+## Architecture
+
+<FlowDiagram
+  description="The WhatsApp Desktop database is copied into a private temporary snapshot. The snapshot is opened read-only by the query and filter layer, which sends plain text over stdio to Claude."
+  caption="The server only ever opens the snapshot. Exclusions and limits are applied before anything is returned."
+  stages={[
+    { nodes: [{ label: ["WhatsApp Desktop", "database"] }], edge: ["copy files"] },
+    { nodes: [{ label: ["Private temp", "snapshot"], accent: true }], edge: ["open", "read-only"] },
+    { nodes: [{ label: ["Query and", "filter"] }], edge: ["plain text", "over stdio"] },
+    { nodes: [{ label: ["Claude"] }] },
+  ]}
+/>
+
+## Stack
+
+- TypeScript on Node.js
+- `@modelcontextprotocol/sdk` for the MCP server, over stdio
+- `better-sqlite3` to read the snapshot
+- `zod`
+- Needs macOS, WhatsApp Desktop and Node 22 or later
+
+## Outcome and what I learned
+
+The server works with Claude Code and the Claude desktop app on a Mac. It has thirteen read-only tools and cannot send messages.
+
+It also has honest limits, which the README lists. It depends on WhatsApp's undocumented database layout, which can change with any update. Whatever a tool returns becomes part of the conversation with Claude, so it is sent to Anthropic, and the exclusion list is the control for that.
+
+<Todo>Shibin to confirm or rewrite the takeaways below. They are drafted from the README, not from your own words.</Todo>
+
+- A guardrail is stronger as code than as a convention: the database module refuses the WhatsApp folder outright.
+- Reading another app's data safely means never opening the original. Copy it, open the copy read-only, then delete the copy.
+- With an undocumented format, plan for the fields you cannot read, and say so in the output.

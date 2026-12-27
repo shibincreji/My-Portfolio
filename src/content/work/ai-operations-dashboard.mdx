@@ -1,0 +1,43 @@
+import { FlowDiagram } from "@/components/flow-diagram";
+
+{/*
+  An internal work tool, described generically on purpose. Shibin cannot share
+  screenshots or any further detail, so this page has no TODOs or placeholders
+  and stops at the architecture. Do not add them back. No company data, client
+  names, ticket contents or internal URLs belong on this page. The line on what
+  the AI does is taken from Shibin's resume.
+*/}
+
+## Problem
+
+Whether a release is ready depends on information kept in separate tools: work items in Jira, code in GitHub and support tickets in Zendesk. The dashboard brings them into one view.
+
+## Approach
+
+I built a Node.js and Express app that connects to all three. It uses AI to surface release readiness and engineering insights in one place.
+
+It reaches the three tools in two ways: through their APIs, and through the Model Context Protocol (MCP), the open standard for connecting AI models to tools and data.
+
+## Architecture
+
+<FlowDiagram
+  description="Jira, GitHub and Zendesk feed a Node.js and Express app through APIs and MCP. The app produces one release readiness view."
+  caption="A generic view of the data flow. No company systems or data are shown."
+  stages={[
+    { nodes: [{ label: ["Jira"] }, { label: ["GitHub"] }, { label: ["Zendesk"] }], edge: ["APIs and", "MCP"] },
+    { nodes: [{ label: ["Node.js and", "Express app"], accent: true }] },
+    { nodes: [{ label: ["Release", "readiness view"] }] },
+  ]}
+/>
+
+## Stack
+
+- Node.js and Express
+- Jira, GitHub and Zendesk APIs
+- MCP
+
+## What I can share
+
+This is an internal tool that I built at work. Its screens, its data and the detail of how it is used belong to my employer, so this page stops at the architecture and shows no screenshots or figures.
+
+For a project I can show in full, see the [WhatsApp MCP server](/work/whatsapp-mcp). It is built on the same protocol, and that case study covers the tools, the guardrails and the limits in detail.

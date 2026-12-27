@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Theme is set by the data-theme attribute on <html>. Dark is the default. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
+/*
+  Palette: graphite and lime. Every text pair passes WCAG AA (4.5:1) and the
+  control border (--line-strong) passes 3:1 in both themes.
+*/
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #121417;
+  --surface-2: #181b1f;
+  --line: #24272d;
+  --line-strong: #636a78;
+  --fg: #eceef1;
+  --muted: #9ba1ab;
+  --accent: #c5f24a;
+  --on-accent: #0b0c0e;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f8f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f2;
+  --line: #dfe2e6;
+  --line-strong: #7c8490;
+  --fg: #101214;
+  --muted: #565d68;
+  --accent: #3f6212;
+  --on-accent: #ffffff;
+}
+
+/* Only the palette above is available as colour utilities. */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* Small uppercase mono label used for section numbers and metadata. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /*
+    Project cards lean toward the cursor. The angles are set as CSS variables
+    by the TiltCard component; the transform itself is plain CSS.
+  */
+  .tilt {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+    transition: transform 400ms var(--ease-out-quint);
+  }
+
+  .tilt[data-tilting] {
+    transition-duration: 90ms;
+  }
+
+  @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+    .tilt {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/*
+  Page transitions use the browser View Transitions API through React's
+  <ViewTransition>. Old content fades out, new content fades in and rises.
+*/
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page) {
+  animation: 140ms ease-in both page-out;
+}
+
+::view-transition-new(.page) {
+  animation: 280ms var(--ease-out-quint) 100ms both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* The header stays put while pages change underneath it. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Reduced motion: no reveals, no transitions, no movement. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
