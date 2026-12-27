@@ -11,7 +11,7 @@ Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
 - **Git**: work only on branch `v2`. Never commit to `master`. Never force-push. Ask before every push. Shibin does the merge. The old site is preserved at tag `v1-college`.
 - **Latest stable versions**: install with `@latest` and read the official docs for current APIs and config before using them (Next.js, Tailwind, Motion, React Three Fiber, Netlify). Do not rely on memory. The docs for the installed Next.js are in `node_modules/next/dist/docs/`.
 - **Honest content**: use only the facts Shibin supplied. No invented metrics, clients, dates or claims. Where something is missing, add a visible TODO and list it at the checkpoint.
-- **Privacy**: no phone number, no Zafin client or bank names, no analytics or tracking scripts, no contact form.
+- **Privacy**: no phone number on the site's pages, no Zafin client or bank names, no analytics or tracking scripts, no contact form. The resume PDF is the one place the phone number appears: Shibin chose to keep it there on 2026-12-27.
 - **Zafin work stays generic**: do not name internal Zafin products, modules or projects anywhere in this repo (site copy, code comments, commit messages, this file). Describe the work in general terms, such as "a product area" or "a module of a cloud SaaS pricing platform". Shibin asked for this on 2026-12-27.
 - **Keep it small**: no CMS, database, backend or UI kit. Stay inside this repo. Ask before installing anything global.
 - **Visuals**: never fake screenshots of real products. Use labelled placeholders and list what Shibin needs to supply.
@@ -48,7 +48,8 @@ Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
 - `src/components/`: UI. `src/mdx-components.tsx`: styles for MDX output, plus `<Todo>` and `<Placeholder>`.
 - `src/components/hero/`: the hero graphic. `network.ts` (presets, the `HERO_PRESET` constant, seeded layout, shared maths), `hero-poster.tsx` (static SVG), `hero-visual.tsx` (decides poster or 3D, loads the 3D code), `hero-scene.tsx` (React Three Fiber scene), `simulation.ts` (per-frame maths, no three.js).
 - `src/app/globals.css`: theme tokens (both palettes), reduced-motion rules, page transition CSS.
-- `public/`: `resume.pdf` (placeholder), `icon.svg`.
+- `public/`: `resume.pdf` (built from `resume/`), `icon.svg`.
+- `resume/`: `resume.html` is the source of the resume PDF; `build.mjs` prints it to `public/resume.pdf` with an installed Chromium-based browser.
 
 To add a case study: write `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, Outcome and what I learned; add it to `content.ts`; add its metadata to `index.ts`.
 
@@ -111,7 +112,7 @@ Phase D (2026-12-27):
 - Removed the `start` script: `next start` cannot serve a static export. Use any static file server on `out/`.
 - About positioning (Shibin's request): the second half of About leans toward AI engineering, agentic systems and forward-deployed engineering, and names no specific project. Shibin asked for the first draft to be softened, so "forward-deployed" appears once, as the direction Shibin wants to go in. Do not use it to label past work or as a job title. `about` in `site.ts` is now one string per paragraph.
 - AI dashboard case study: the tool lives on Shibin's work laptop, so no screenshot or further detail can be supplied. The page has no `<Todo>` or `<Placeholder>` and ends with "What I can share" in place of "Outcome and what I learned". Do not add them back, and do not fill the gaps with guesses about what the AI part does or what came of it.
-- Resume: Shibin supplied a PDF on 2026-12-27, but it is not on the site. It contains a phone number, a bank client's name and internal product and module names, all of which the rules above keep out. `public/resume.pdf` stays the placeholder until a public copy without them exists. The one fact taken from it is the dashboard line "uses AI to surface release readiness and engineering insights".
+- Resume: `public/resume.pdf` is a public copy rebuilt from the PDF Shibin supplied on 2026-12-27. Only two bullets differ from the original: they described work with a bank client's name and internal product and module names, and now use the same generic wording as the site. The phone number stays, at Shibin's request. No Word or LibreOffice is installed here, so the copy is HTML printed to PDF: Letter size, two pages, Helvetica Neue in place of the original's Carlito, all eight links kept. Edit `resume/resume.html` and run `node resume/build.mjs` to change it. Never copy text from Shibin's private resume into the repo without the same check. The dashboard line "uses AI to surface release readiness and engineering insights" comes from the resume.
 
 Open, waiting for Shibin:
 
@@ -119,6 +120,6 @@ Open, waiting for Shibin:
 - Confirm headline 1, or pick another.
 - Keep the Brave Rewards verification file or not.
 - Whether to include the optional Profit and Pricing Simulator case study (left out for now).
-- The resume PDF (`public/resume.pdf` is a placeholder).
+- The resume shows the text `shibincreji.me`, but that link goes to `shibincreji.netlify.app`, as in Shibin's original. Which address is right, and is it the final `site.url`?
 - Final site address for `site.url` (currently `https://shibincreji.netlify.app`).
 - The `<Todo>` items in the WhatsApp MCP and Smart Bandage case studies, and the Smart Bandage photo placeholder. The AI dashboard case study has none by design.

@@ -65,6 +65,7 @@ src/
     work/               Case studies: one MDX file each, plus index.ts for their metadata
   mdx-components.tsx    How MDX content is styled
 public/                 resume.pdf, icon.svg
+resume/                 Source of the resume PDF, and the script that prints it
 netlify.toml            Netlify build settings and redirects
 CLAUDE.md               Project rules and the decisions made so far
 ```
@@ -72,7 +73,7 @@ CLAUDE.md               Project rules and the decisions made so far
 ## Change the content
 
 - **Home page text**: edit `src/content/site.ts`.
-- **Resume**: replace `public/resume.pdf`.
+- **Resume**: edit `resume/resume.html`, then run `node resume/build.mjs`. It prints the page to `public/resume.pdf` using Chrome, Brave or Edge, whichever is installed.
 - **A case study**: edit its file in `src/content/work/`.
 - **A new case study**: add `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, and Outcome and what I learned. Then add it to `content.ts` and add its title, summary and stack to `index.ts`, both in the same folder.
 
