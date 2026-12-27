@@ -12,6 +12,7 @@ Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
 - **Latest stable versions**: install with `@latest` and read the official docs for current APIs and config before using them (Next.js, Tailwind, Motion, React Three Fiber, Netlify). Do not rely on memory. The docs for the installed Next.js are in `node_modules/next/dist/docs/`.
 - **Honest content**: use only the facts Shibin supplied. No invented metrics, clients, dates or claims. Where something is missing, add a visible TODO and list it at the checkpoint.
 - **Privacy**: no phone number, no Zafin client or bank names, no analytics or tracking scripts, no contact form.
+- **Zafin work stays generic**: do not name internal Zafin products, modules or projects anywhere in this repo (site copy, code comments, commit messages, this file). Describe the work in general terms, such as "a product area" or "a module of a cloud SaaS pricing platform". Shibin asked for this on 2026-12-27.
 - **Keep it small**: no CMS, database, backend or UI kit. Stay inside this repo. Ask before installing anything global.
 - **Visuals**: never fake screenshots of real products. Use labelled placeholders and list what Shibin needs to supply.
 - **WhatsApp MCP case study**: facts come only from that project's `README.md` and `CLAUDE.md`. Never open, copy or quote any chat data. The demo component runs on clearly made-up sample chats.
@@ -99,6 +100,15 @@ Phase C (2026-12-27):
 - The canvas is 15% larger than its slot on every side (`BLEED`) and sits behind the text; the hero section clips it horizontally.
 - Known console warning: "THREE.Clock: This module has been deprecated". It comes from R3F 9.8 calling a three.js API that 0.188 deprecated. Harmless; goes away when R3F updates.
 - Testing note: in the Claude desktop Browser pane, a hidden pane runs as a background page. Page transitions then stall for 4 seconds whenever a WebGL canvas is animating. It does not happen when the pane is visible. Do not "fix" this in the site.
+
+Phase D (2026-12-27):
+
+- Lighthouse 13.9 (mobile, simulated throttling, production build served locally with gzip): Performance, Accessibility, Best Practices and SEO all 100 on the home page and all three case studies. A desktop run of the home page, with the 3D chunk loaded, also scored 100 in all four. Re-check on the Netlify preview: real hosting can score a little differently.
+- Lighthouse was run with `npx lighthouse` against Brave (`CHROME_PATH`), the only Chromium browser installed on this Mac. Nothing was added to the project for it.
+- Keyboard: every link and button is reachable in order with a visible focus ring; the skip link moves focus to `<main>`; the theme toggle and the demo buttons work with Enter and Space.
+- The site has no `<img>` elements and no raster images in the source. Every SVG is either decorative (`aria-hidden`) or has `role="img"` with a text description. The share image is generated at build time (about 39 kB).
+- All internal links, anchors and asset references in the export resolve. LinkedIn answers automated checks with status 999, so that link has to be checked by hand.
+- Removed the `start` script: `next start` cannot serve a static export. Use any static file server on `out/`.
 
 Open, waiting for Shibin:
 
