@@ -69,14 +69,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
+      {/*
+        No hand-written <head>, and nothing of ours inside it. The host adds a
+        comment and a line break to the <head> of every published page. React
+        checks hand-placed tags in <head> by position when the page starts, so
+        that addition made the check fail and the whole page render a second
+        time. Tags that Next.js adds itself (metadata, fonts, styles) are
+        matched by content and are not affected. So the two tags below sit at
+        the top of <body>, where they still run before anything is painted.
+      */}
+      <body className="flex min-h-full flex-col font-sans">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Without JavaScript, scroll reveals never run. Keep content visible. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-      </head>
-      <body className="flex min-h-full flex-col font-sans">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-accent"
