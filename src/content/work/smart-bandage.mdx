@@ -1,8 +1,14 @@
 import { FlowDiagram } from "@/components/flow-diagram";
 
+{/*
+  The sensors, RFID reader, Wi-Fi module and cloud service named on this page
+  come from the code in the public Smart-Bandage repository. Everything else
+  still missing is marked with <Todo>, which shows only when running locally.
+*/}
+
 ## Problem
 
-Smart Bandage is an IoT health-monitoring system. It reads vital signs in real time, uses RFID for authentication and stores its data in the cloud.
+Smart Bandage is an IoT health-monitoring system. It reads heart rate, blood oxygen, temperature and pressure in real time, uses RFID for authentication and sends its readings to the cloud.
 
 <Todo>Describe the problem it set out to solve, and for whom.</Todo>
 
@@ -15,19 +21,30 @@ I led a cross-functional team through the three parts of the build: the hardware
 ## Architecture
 
 <FlowDiagram
-  description="Vital-sign sensors and an RFID reader connect to the device hardware. The device sends data to the cloud, and a mobile app reads it from there."
-  caption="Draft diagram built from the project summary. Shibin to confirm the data flow."
+  description="A pulse oximeter, a temperature sensor, a force sensor and an RFID reader connect to an Arduino-based device. The device sends its readings over an ESP8266 Wi-Fi module to ThingSpeak in the cloud."
+  caption="The data flow as it is in the project's code."
   stages={[
     { nodes: [{ label: ["Vital-sign", "sensors"] }, { label: ["RFID", "reader"] }] },
-    { nodes: [{ label: ["Device", "hardware"], accent: true }] },
-    { nodes: [{ label: ["Cloud data"] }] },
-    { nodes: [{ label: ["Mobile app"] }] },
+    { nodes: [{ label: ["Arduino-based", "device"], accent: true }], edge: ["ESP8266", "Wi-Fi"] },
+    { nodes: [{ label: ["ThingSpeak", "cloud"] }] },
   ]}
 />
 
+<Todo>Confirm how the mobile app gets its data, then add it to the diagram.</Todo>
+
 ## Stack
 
-<Todo>List the microcontroller, the sensors, the cloud service and the mobile app stack.</Todo>
+- Arduino sketch, written in C++
+- MAX30102 pulse oximeter, for heart rate and blood oxygen
+- LM35 temperature sensor
+- Force sensor, for pressure
+- MFRC522 RFID reader
+- ESP8266 Wi-Fi module
+- ThingSpeak, for the cloud data
+
+<Todo>Add the mobile app stack.</Todo>
+
+<DraftOnly>
 
 ## Outcome and what I learned
 
@@ -39,3 +56,5 @@ I led a cross-functional team through the three parts of the build: the hardware
   title="Smart Bandage prototype"
   note="Photo of the prototype or the mobile app, to be supplied by Shibin."
 />
+
+</DraftOnly>

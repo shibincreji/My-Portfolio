@@ -1,11 +1,12 @@
 import type { MDXComponents } from "mdx/types";
 import type { ReactNode } from "react";
 import { Placeholder } from "@/components/placeholder";
-import { Todo } from "@/components/todo";
+import { DraftOnly, Todo } from "@/components/todo";
 import { textLink } from "@/lib/ui";
 
 // Styles for the HTML that MDX case studies produce, plus the components
-// every case study can use without importing them (<Todo>, <Placeholder>).
+// every case study can use without importing them (<Todo>, <Placeholder>,
+// <DraftOnly>).
 // Next.js requires this file for MDX in the App Router.
 
 function slugify(children: ReactNode): string | undefined {
@@ -55,6 +56,7 @@ const components = {
   ),
   Todo,
   Placeholder,
+  DraftOnly,
 } satisfies MDXComponents;
 
 export function useMDXComponents(): MDXComponents {

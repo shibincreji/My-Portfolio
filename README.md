@@ -77,7 +77,7 @@ CLAUDE.md               Project rules and the decisions made so far
 - **A case study**: edit its file in `src/content/work/`.
 - **A new case study**: add `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, and Outcome and what I learned. Then add it to `content.ts` and add its title, summary and stack to `index.ts`, both in the same folder. If the code is public, add its `repo` address there too and the page links to it.
 
-Anything still missing is marked on the page with a visible TODO box. To list them all:
+Anything still missing is marked with a TODO box. These boxes show only when you run the site locally with `npm run dev`; the published site leaves them out. To list them all:
 
 ```bash
 grep -rn "<Todo\|TODO(Shibin)\|<Placeholder" src

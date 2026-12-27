@@ -4,13 +4,13 @@
 
 A minimal, fast portfolio that presents Shibin as a software engineer, with one 3D hero scene.
 Static site: Next.js App Router exported to plain files and published by Netlify.
-Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
+Live site: shibincreji.netlify.app. Since 2026-12-27 it serves a published preview build of `v2`; once Shibin merges the pull request it serves `master`.
 
 ## Ground rules
 
 - **Git**: work only on branch `v2`. Never commit to `master`. Never force-push. Ask before every push. Shibin does the merge. The old site is preserved at tag `v1-college`.
 - **Latest stable versions**: install with `@latest` and read the official docs for current APIs and config before using them (Next.js, Tailwind, Motion, React Three Fiber, Netlify). Do not rely on memory. The docs for the installed Next.js are in `node_modules/next/dist/docs/`.
-- **Honest content**: use only the facts Shibin supplied. No invented metrics, clients, dates or claims. Where something is missing, add a visible TODO and list it at the checkpoint.
+- **Honest content**: use only the facts Shibin supplied. No invented metrics, clients, dates or claims. Where something is missing, add a `<Todo>` and list it at the checkpoint. TODO boxes show only when the site runs locally, never on the published site.
 - **Privacy**: no phone number on the site's pages, no Zafin client or bank names, no analytics or tracking scripts, no contact form. The resume PDF is the one place the phone number appears: Shibin chose to keep it there on 2026-12-27.
 - **Zafin work stays generic**: do not name internal Zafin products, modules or projects anywhere in this repo (site copy, code comments, commit messages, this file). Describe the work in general terms, such as "a product area" or "a module of a cloud SaaS pricing platform". Shibin asked for this on 2026-12-27.
 - **Keep it small**: no CMS, database, backend or UI kit. Stay inside this repo. Ask before installing anything global.
@@ -53,7 +53,7 @@ Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
 
 To add a case study: write `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, Outcome and what I learned; add it to `content.ts`; add its metadata to `index.ts`.
 
-Missing facts are marked with `<Todo>` in MDX and `TODO(Shibin)` in code. `grep -rn "<Todo\|TODO(Shibin)\|<Placeholder" src` lists them all.
+Missing facts are marked with `<Todo>` in MDX and `TODO(Shibin)` in code. `<Todo>`, `<Placeholder>` and `<DraftOnly>` (a wrapper for a whole unfinished section) are drawn only in `npm run dev`; the switch is `src/lib/drafts.ts`. `grep -rn "<Todo\|TODO(Shibin)\|<Placeholder" src` lists them all.
 
 ## Decisions
 
@@ -115,6 +115,14 @@ Phase D (2026-12-27):
 - Repository links: a case study with public code sets `repo` in `index.ts`, and the page shows "View the code on GitHub" under the title. Set for WhatsApp MCP and Smart Bandage (both confirmed public on 2026-12-27). The AI dashboard has none: it is internal.
 - Resume: `public/resume.pdf` is a public copy rebuilt from the PDF Shibin supplied on 2026-12-27. Only two bullets differ from the original: they described work with a bank client's name and internal product and module names, and now use the same generic wording as the site. The phone number stays, at Shibin's request. No Word or LibreOffice is installed here, so the copy is HTML printed to PDF: Letter size, two pages, Helvetica Neue in place of the original's Carlito, all eight links kept. The site link in its header shows `shibincreji.netlify.app` (the original showed `shibincreji.me` over the same link; Shibin chose the netlify address). If the site moves to another domain, change it there as well as `site.url`. Edit `resume/resume.html` and run `node resume/build.mjs` to change it. Never copy text from Shibin's private resume into the repo without the same check. The dashboard line "uses AI to surface release readiness and engineering insights" comes from the resume.
 
+Live (2026-12-27):
+
+- The site went live before the pull request was merged: in Netlify, the Deploy Preview build of pull request 3 was published as the production deploy. Shibin chose to keep it live. Until the pull request is merged, pushes to `v2` build new previews but do not change the live site; only deploys from `master` are published automatically.
+- Because the site is public, `<Todo>` and `<Placeholder>` boxes are now local-only (see "Where things are"). A section with nothing to show yet goes inside `<DraftOnly>` so the public page has no empty heading.
+- Smart Bandage: the sensors (MAX30102, LM35, a force sensor), the MFRC522 RFID reader, the ESP8266 Wi-Fi module and ThingSpeak come from the code in the public `Smart-Bandage` repository, which has no README. The diagram stops at the cloud because the code does not show how the mobile app gets its data.
+- Netlify, as read from the dashboard (nothing was changed there): repository linked, production branch `master`, Deploy Previews for pull requests against it, auto publishing on, no injected snippets. The dashboard's Node.js setting is 16.x, which `netlify.toml` overrides with 26 for builds. The Netlify Drawer is on for Deploy Previews; it never appears on the live site.
+- Domain: `shibincreji.me` is set as the primary domain in Netlify but does not resolve, and its certificate expired on 2024-12-07. The site is reachable at `shibincreji.netlify.app`, which is what `site.url` and the resume use.
+
 Open, waiting for Shibin:
 
 - Which hero preset to ship: `calm` (current default) or `bold`.
@@ -122,4 +130,5 @@ Open, waiting for Shibin:
 - Keep the Brave Rewards verification file or not.
 - Whether to include the optional Profit and Pricing Simulator case study (left out for now).
 - Final site address for `site.url` (currently `https://shibincreji.netlify.app`).
-- The `<Todo>` items in the WhatsApp MCP (confirm the takeaways) and Smart Bandage case studies, and the Smart Bandage photo placeholder. The AI dashboard case study has none by design.
+- The `<Todo>` items in the WhatsApp MCP (confirm the takeaways) and Smart Bandage case studies (problem, team and contributions, mobile app, outcome, learnings), and the Smart Bandage photo placeholder. The AI dashboard case study has none by design.
+- The custom domain `shibincreji.me`: renew it and point it at Netlify, or remove it from the Netlify project.

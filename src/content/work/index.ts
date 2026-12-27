@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
     kind: "Team project, team lead",
     summary:
       "An IoT health-monitoring system with real-time vital signs, RFID authentication and cloud data. I led the cross-functional team that built it.",
-    stack: ["IoT hardware", "Sensors", "RFID", "Cloud", "Mobile app"],
+    stack: ["Arduino", "C++", "MAX30102", "MFRC522 RFID", "ESP8266", "ThingSpeak"],
     repo: "https://github.com/shibincreji/Smart-Bandage",
   },
 ];

@@ -1,5 +1,8 @@
+import { showDrafts } from "@/lib/drafts";
+
 // A clearly labelled stand-in for a visual Shibin still needs to supply.
-// Never replace this with a mocked-up screenshot of a real product.
+// Never replace this with a mocked-up screenshot of a real product. Like
+// <Todo>, it is drawn only when running locally.
 export function Placeholder({
   title,
   note,
@@ -7,6 +10,7 @@ export function Placeholder({
   title: string;
   note: string;
 }) {
+  if (!showDrafts) return null;
   return (
     <figure className="my-8">
       <div
