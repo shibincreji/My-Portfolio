@@ -26,11 +26,14 @@ export const ogImage = {
   alt: `${site.name}, ${site.role}`,
 };
 
+// One string per paragraph. The first is the lead; the rest are set in the
+// muted colour. "Forward-deployed" describes the kind of work and the direction
+// Shibin wants to go in. It is not a job title held so far, so never write it
+// as one.
 export const about: string[] = [
-  "I'm a software engineer at Zafin, a fintech SaaS company that builds product and pricing software for banks.",
-  "I own a product area across frontend and backend, and I led a module of a cloud SaaS pricing platform.",
-  "My work has covered both on-premises bank implementations and cloud SaaS product development.",
-  "More recently I've been building with AI: a project operations dashboard at work, and a local MCP server that lets Claude read my WhatsApp chats.",
+  "I'm a software engineer at Zafin, a fintech SaaS company that builds product and pricing software for banks. I own a product area across frontend and backend, and I led a module of a cloud SaaS pricing platform.",
+  "My work covers both sides of delivery: implementing software on-premises for banks, and building the cloud SaaS product itself. The first of those is forward-deployed engineering in practice: getting software working inside a customer's own environment, alongside the systems they already run.",
+  "More recently my focus has moved to AI engineering and agentic systems. I build tools on LLMs and the Model Context Protocol (MCP) that let AI agents work with real systems and data, inside clear guardrails. That is where I want to take my work next: agentic AI, and the forward-deployed engineering that puts it to use.",
 ];
 
 export const experience = {

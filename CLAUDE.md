@@ -8,7 +8,7 @@ Live site: shibincreji.netlify.app (serves `master` until Shibin merges `v2`).
 
 ## Ground rules
 
-- **Git**: work only on branch `v2`. Never commit to `master`. Never force-push. Ask before every push. Shibin merges himself. The old site is preserved at tag `v1-college`.
+- **Git**: work only on branch `v2`. Never commit to `master`. Never force-push. Ask before every push. Shibin does the merge. The old site is preserved at tag `v1-college`.
 - **Latest stable versions**: install with `@latest` and read the official docs for current APIs and config before using them (Next.js, Tailwind, Motion, React Three Fiber, Netlify). Do not rely on memory. The docs for the installed Next.js are in `node_modules/next/dist/docs/`.
 - **Honest content**: use only the facts Shibin supplied. No invented metrics, clients, dates or claims. Where something is missing, add a visible TODO and list it at the checkpoint.
 - **Privacy**: no phone number, no Zafin client or bank names, no analytics or tracking scripts, no contact form.
@@ -109,6 +109,8 @@ Phase D (2026-12-27):
 - The site has no `<img>` elements and no raster images in the source. Every SVG is either decorative (`aria-hidden`) or has `role="img"` with a text description. The share image is generated at build time (about 39 kB).
 - All internal links, anchors and asset references in the export resolve. LinkedIn answers automated checks with status 999, so that link has to be checked by hand.
 - Removed the `start` script: `next start` cannot serve a static export. Use any static file server on `out/`.
+- About positioning (Shibin's request): the second half of About leans toward AI engineering, agentic systems and forward-deployed engineering, and names no specific project. "Forward-deployed" describes the on-premises implementation work and the direction Shibin wants to go in. It is not a job title Shibin has held, so never write it as one. `about` in `site.ts` is now one string per paragraph.
+- AI dashboard case study: the tool lives on Shibin's work laptop, so no screenshot or further detail can be supplied. The page has no `<Todo>` or `<Placeholder>` and ends with "What I can share" in place of "Outcome and what I learned". Do not add them back, and do not fill the gaps with guesses about what the AI part does or what came of it.
 
 Open, waiting for Shibin:
 
@@ -118,4 +120,4 @@ Open, waiting for Shibin:
 - Whether to include the optional Profit and Pricing Simulator case study (left out for now).
 - The resume PDF (`public/resume.pdf` is a placeholder).
 - Final site address for `site.url` (currently `https://shibincreji.netlify.app`).
-- All `<Todo>` items in the case studies, and the two visual placeholders.
+- The `<Todo>` items in the WhatsApp MCP and Smart Bandage case studies, and the Smart Bandage photo placeholder. The AI dashboard case study has none by design.

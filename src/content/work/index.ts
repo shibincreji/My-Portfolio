@@ -23,7 +23,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-operations-dashboard",
     title: "AI Project Operations Dashboard",
-    kind: "Work project",
+    kind: "Internal work project",
     summary:
       "A Node.js and Express app that brings Jira, GitHub and Zendesk together through APIs and MCP to show release readiness.",
     stack: ["Node.js", "Express", "REST APIs", "MCP"],

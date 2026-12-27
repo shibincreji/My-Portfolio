@@ -109,12 +109,11 @@ export default function Home() {
 
         <Section id="about" number="01" title="About">
           <Reveal className="flex max-w-2xl flex-col gap-5 text-lg leading-relaxed sm:text-xl">
-            <p>
-              {about[0]} {about[1]}
-            </p>
-            <p className="text-muted">
-              {about[2]} {about[3]}
-            </p>
+            {about.map((paragraph, index) => (
+              <p key={paragraph} className={index > 0 ? "text-muted" : undefined}>
+                {paragraph}
+              </p>
+            ))}
           </Reveal>
         </Section>
 

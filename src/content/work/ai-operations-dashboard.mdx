@@ -1,21 +1,21 @@
 import { FlowDiagram } from "@/components/flow-diagram";
 
 {/*
-  Described generically on purpose. No company data, client names, ticket
-  contents or internal URLs belong on this page.
+  An internal work tool, described generically on purpose. Shibin cannot share
+  screenshots or any further detail, so this page has no TODOs or placeholders
+  and stops at the architecture. Do not add them back. No company data, client
+  names, ticket contents or internal URLs belong on this page.
 */}
 
 ## Problem
 
 Whether a release is ready depends on information kept in separate tools: work items in Jira, code in GitHub and support tickets in Zendesk. The dashboard brings them into one view.
 
-<Todo>Say who used the dashboard and what decision it supported.</Todo>
-
 ## Approach
 
-I built a Node.js and Express app that brings Jira, GitHub and Zendesk together, through their APIs and through MCP, and shows release readiness in one place.
+I built a Node.js and Express app that connects to all three and shows release readiness in one place.
 
-<Todo>Describe what the AI part does (for example summaries or risk flags) and which model it uses.</Todo>
+It reaches them in two ways: through their APIs, and through the Model Context Protocol (MCP), the open standard for connecting AI models to tools and data.
 
 ## Architecture
 
@@ -35,15 +35,8 @@ I built a Node.js and Express app that brings Jira, GitHub and Zendesk together,
 - Jira, GitHub and Zendesk APIs
 - MCP
 
-<Todo>Add the frontend stack and the AI model or API used.</Todo>
+## What I can share
 
-## Outcome and what I learned
+This is an internal tool that I built at work. Its screens, its data and the detail of how it is used belong to my employer, so this page stops at the architecture and shows no screenshots or figures.
 
-<Todo>Add the outcome in your own words. No metrics unless you can share real ones.</Todo>
-
-<Todo>Add two or three things you learned building it.</Todo>
-
-<Placeholder
-  title="Release readiness view"
-  note="Screenshot to be supplied by Shibin, with all company data removed or replaced with sample data."
-/>
+For a project I can show in full, see the [WhatsApp MCP server](/work/whatsapp-mcp). It is built on the same protocol, and that case study covers the tools, the guardrails and the limits in detail.
