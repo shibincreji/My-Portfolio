@@ -109,7 +109,7 @@ Phase D (2026-12-27):
 - The site has no `<img>` elements and no raster images in the source. Every SVG is either decorative (`aria-hidden`) or has `role="img"` with a text description. The share image is generated at build time (about 39 kB).
 - All internal links, anchors and asset references in the export resolve. LinkedIn answers automated checks with status 999, so that link has to be checked by hand.
 - Removed the `start` script: `next start` cannot serve a static export. Use any static file server on `out/`.
-- About positioning (Shibin's request): the second half of About leans toward AI engineering, agentic systems and forward-deployed engineering, and names no specific project. "Forward-deployed" describes the on-premises implementation work and the direction Shibin wants to go in. It is not a job title Shibin has held, so never write it as one. `about` in `site.ts` is now one string per paragraph.
+- About positioning (Shibin's request): the second half of About leans toward AI engineering, agentic systems and forward-deployed engineering, and names no specific project. Shibin asked for the first draft to be softened, so "forward-deployed" appears once, as the direction Shibin wants to go in. Do not use it to label past work or as a job title. `about` in `site.ts` is now one string per paragraph.
 - AI dashboard case study: the tool lives on Shibin's work laptop, so no screenshot or further detail can be supplied. The page has no `<Todo>` or `<Placeholder>` and ends with "What I can share" in place of "Outcome and what I learned". Do not add them back, and do not fill the gaps with guesses about what the AI part does or what came of it.
 
 Open, waiting for Shibin:
