@@ -84,15 +84,28 @@ export default async function CaseStudyPage({
                 <span className="sr-only">Stack: </span>
                 {study.stack.join(" / ")}
               </p>
-              {study.repo ? (
-                <p className="mt-4">
-                  <a
-                    href={study.repo}
-                    className={`${textLink} inline-flex min-h-11 items-center gap-2 text-sm`}
-                  >
-                    View the code on GitHub
-                    <ArrowUpRightIcon />
-                  </a>
+              {study.repo || study.post ? (
+                // Side by side where there is room; on a phone the second
+                // link drops below the first.
+                <p className="mt-4 flex flex-wrap gap-x-8">
+                  {study.repo ? (
+                    <a
+                      href={study.repo}
+                      className={`${textLink} inline-flex min-h-11 items-center gap-2 text-sm`}
+                    >
+                      View the code on GitHub
+                      <ArrowUpRightIcon />
+                    </a>
+                  ) : null}
+                  {study.post ? (
+                    <a
+                      href={study.post}
+                      className={`${textLink} inline-flex min-h-11 items-center gap-2 text-sm`}
+                    >
+                      Read the story behind it
+                      <ArrowUpRightIcon />
+                    </a>
+                  ) : null}
                 </p>
               ) : null}
             </header>

@@ -15,6 +15,7 @@ export const site = {
   email: "shibincreji24@gmail.com",
   github: "https://github.com/shibincreji",
   linkedin: "https://www.linkedin.com/in/shibincreji",
+  blog: "https://shibincreji.notion.site/My-Thoughts-Obviously-f42e76bb24cc449abbc55961b80c2a75",
   resumePath: "/resume.pdf",
 } as const;
 

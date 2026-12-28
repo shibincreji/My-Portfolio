@@ -12,6 +12,9 @@ export type CaseStudy = {
   // Public source repository, shown as a link under the title. Leave out for
   // work that has no public code.
   repo?: string;
+  // A blog post about the project, shown as a link beside the code link.
+  // Link only: never copy numbers or details from the post into the site.
+  post?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -23,6 +26,7 @@ export const caseStudies: CaseStudy[] = [
       "A local, read-only MCP server that lets Claude read my WhatsApp Desktop chats, built around privacy guardrails.",
     stack: ["TypeScript", "Node.js", "MCP SDK", "SQLite"],
     repo: "https://github.com/shibincreji/whatsapp-mcp",
+    post: "https://shibincreji.notion.site/I-Let-Claude-Read-My-WhatsApp-Safely-4445c9c6f4f081ac9e53fc470ec093f7",
   },
   {
     slug: "ai-operations-dashboard",

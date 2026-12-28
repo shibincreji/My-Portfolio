@@ -72,10 +72,10 @@ CLAUDE.md               Project rules and the decisions made so far
 
 ## Change the content
 
-- **Home page text**: edit `src/content/site.ts`.
+- **Home page text**: edit `src/content/site.ts`. The addresses for email, LinkedIn, GitHub and the blog are in `site` at the top of that file; the Contact section, the footer and the data for search engines all read them from there.
 - **Resume**: edit `resume/resume.html`, then run `node resume/build.mjs`. It prints the page to `public/resume.pdf` using Chrome, Brave or Edge, whichever is installed.
 - **A case study**: edit its file in `src/content/work/`.
-- **A new case study**: add `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, and Outcome and what I learned. Then add it to `content.ts` and add its title, summary and stack to `index.ts`, both in the same folder. If the code is public, add its `repo` address there too and the page links to it.
+- **A new case study**: add `src/content/work/<slug>.mdx` with the sections Problem, Approach, Architecture, Stack, and Outcome and what I learned. Then add it to `content.ts` and add its title, summary and stack to `index.ts`, both in the same folder. If the code is public, add its `repo` address there too and the page links to it. If there is a blog post about the project, add its address as `post` and the page shows "Read the story behind it" beside the code link.
 
 Anything still missing is marked with a TODO box. These boxes show only when you run the site locally with `npm run dev`; the published site leaves them out. To list them all:
 
