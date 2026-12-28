@@ -42,7 +42,7 @@ Live site: shibincreji.netlify.app. It serves `master`: Shibin merged `v2` on 20
 
 ## Where things are
 
-- `src/content/site.ts`: all home page copy (name, headline, about, experience, skills, education, contact).
+- `src/content/site.ts`: all home page copy (name, headline, about, experience, skills, education, contact). `site` at the top holds the email, LinkedIn, GitHub and blog addresses.
 - `src/content/work/index.ts`: case study metadata. `src/content/work/*.mdx`: case study bodies. `src/content/work/content.ts`: maps slugs to MDX files.
 - `src/app/`: routes. `page.tsx` (home), `work/[slug]/page.tsx` (case studies), `not-found.tsx`, `sitemap.ts`, `robots.ts`, `og.png/route.tsx` (share image), `apple-touch-icon.png/route.tsx`.
 - `src/components/`: UI. `src/mdx-components.tsx`: styles for MDX output, plus `<Todo>` and `<Placeholder>`.
@@ -124,6 +124,12 @@ Live (2026-12-27):
 - Nothing hand-written in `<head>`: on production deploys only (never on Deploy Previews), Netlify adds an HTML comment about itself, with a line break before it, right after the charset tag in the `<head>` of every page. When a page starts, React checks tags that were placed in `<head>` by hand against the HTML by position, and the line break made that check fail on every page: React error 418 in the console and the whole page rendered a second time. The theme script and the no-JavaScript `<noscript>` rule therefore sit at the top of `<body>`, and `layout.tsx` has no `<head>` element. Tags Next.js adds itself (metadata, fonts, styles, async scripts) are matched by content and are not affected. To test a change here, copy `out/`, add a comment and a line break after `<meta charSet="utf-8"/>` in each page, serve the copy and read the browser console; a Deploy Preview will not show the problem. With the fix and the comment in place: no console errors, Lighthouse 100 in all four, reveals still visible with JavaScript off.
 - Netlify, as read from the dashboard (nothing was changed there): repository linked, production branch `master`, Deploy Previews for pull requests against it, auto publishing on, no injected snippets. The dashboard's Node.js setting is 16.x, which `netlify.toml` overrides with 26 for builds. The Netlify Drawer is on for Deploy Previews; it never appears on the live site.
 - Domain: `shibincreji.me` is set as the primary domain in Netlify but does not resolve, and its certificate expired on 2024-12-07. The site is reachable at `shibincreji.netlify.app`, which is what `site.url` and the resume use.
+
+Blog and resume update (2026-12-29), all from Shibin's brief:
+
+- Blog: `site.blog` is the address of Shibin's blog, "My Thoughts, Obviously", on Notion. It is linked from the Contact section (a "Blog" row after GitHub), the footer (after GitHub) and `sameAs` in the home page's structured data. Like every other outside link on the site, it opens in the same tab.
+- Blog post link on a case study: `post` in `index.ts` is optional. When set, the page shows "Read the story behind it" beside "View the code on GitHub", in the same style; on a phone the second link drops below the first, which Shibin accepted. Set for WhatsApp MCP only. It is a link and nothing more: never copy numbers or details from a blog post into the site. Case study facts still come only from the sources named in the ground rules.
+- Resume: the WhatsApp MCP server is now the first entry under Projects, with its title linked to the public repository. The three bullets are Shibin's wording; each was checked against that project's README and notes (13 tools, works from a temporary copy and refuses to open the original, excluded chats appear in no tool). Technical Skills gained C, Kafka and MySQL. Node.js and Express are deliberately not in the resume's Technical Skills although the site's skills list has them: leave both as they are. The PDF is still two pages with the same page break, needed no spacing changes, and has nine links.
 
 Open, waiting for Shibin:
 

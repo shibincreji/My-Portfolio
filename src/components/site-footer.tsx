@@ -29,6 +29,11 @@ export function SiteFooter() {
               GitHub
             </a>
           </li>
+          <li>
+            <a href={site.blog} className={footerLink}>
+              Blog
+            </a>
+          </li>
         </ul>
       </div>
     </footer>

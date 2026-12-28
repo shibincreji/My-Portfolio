@@ -39,7 +39,7 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "Rajarajeswari College of Engineering",
   },
-  sameAs: [site.linkedin, site.github],
+  sameAs: [site.linkedin, site.github, site.blog],
 };
 
 const CONTACT = [
@@ -50,6 +50,7 @@ const CONTACT = [
     href: site.linkedin,
   },
   { label: "GitHub", text: "github.com/shibincreji", href: site.github },
+  { label: "Blog", text: "My Thoughts, Obviously", href: site.blog },
 ];
 
 function Hero() {
